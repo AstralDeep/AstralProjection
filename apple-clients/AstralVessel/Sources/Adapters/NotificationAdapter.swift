@@ -6,7 +6,7 @@ import UIKit
 /// It manages permissions, local notification scheduling, and user interaction (taps).
 final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationAdapter()
-    
+
     private let center = UNUserNotificationCenter.current()
     private var isEnabled: Bool {
         return Bundle.main.object(forInfoDictionaryKey: "ASTRALLocalMeshNotifications") as? Bool ?? false
@@ -22,7 +22,7 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
     /// Requests permission from the user to show notifications.
     func requestPermissions() {
         guard isEnabled else { return }
-        
+
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if let error = error {
                 print("NotificationAdapter: Permission request failed: \(error.localizedDescription)")
@@ -76,14 +76,14 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         let userInfo = response.notification.request.content.userInfo
-        
+
         // Logic for tap navigation
         NotificationCenter.default.post(
             name: .AstralMeshNavigateToEvent,
             object: nil,
             userInfo: userInfo
         )
-        
+
         completionHandler()
     }
 }
