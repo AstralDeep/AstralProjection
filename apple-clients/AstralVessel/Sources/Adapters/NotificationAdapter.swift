@@ -68,7 +68,11 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         // Show the banner even if the app is open
-        completionHandler([.banner, .list, .sound])
+        if #available(iOS 14.0, *) {
+            completionHandler([.banner, .list, .sound])
+        } else {
+            completionHandler([.alert, .sound])
+        }
     }
 
     /// Handles the user's response to a notification (e.g., tapping it).
