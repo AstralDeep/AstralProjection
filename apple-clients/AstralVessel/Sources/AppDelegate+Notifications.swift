@@ -1,3 +1,4 @@
+#if canImport(UIKit)
 import UIKit
 
 /// Extension to handle AppDelegate boilerplate for notifications.
@@ -18,9 +19,6 @@ extension AppDelegate {
                      didReceiveRemoteNotification userInfo: [AnyHashable: Any],
                      fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
 
-        // Wake the mesh background process
-        // MeshBackgroundWake.shared.process(userInfo)
-
         // If the payload contains immediate display data:
         if let meshData = userInfo["mesh"] as? [String: Any] {
             MeshPushCoordinator.shared.handleMeshWake(payload: meshData)
@@ -30,3 +28,4 @@ extension AppDelegate {
         }
     }
 }
+#endif
