@@ -1,6 +1,8 @@
 import Foundation
 import UserNotifications
+#if canImport(UIKit)
 import UIKit
+#endif
 
 /// NotificationAdapter handles the interaction with iOS UserNotifications framework.
 /// It manages permissions, local notification scheduling, and user interaction (taps).
@@ -29,9 +31,11 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                 return
             }
             if granted {
+                #if canImport(UIKit)
                 DispatchQueue.main.async {
                     UIApplication.shared.registerForRemoteNotifications()
                 }
+                #endif
             }
         }
     }
@@ -68,11 +72,15 @@ final class NotificationAdapter: NSObject, UNUserNotificationCenterDelegate {
                                 willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         // Show the banner even if the app is open
+        #if os(iOS)
         if #available(iOS 14.0, *) {
             completionHandler([.banner, .list, .sound])
         } else {
             completionHandler([.alert, .sound])
         }
+        #else
+        completionHandler([.alert, .sound])
+        #endif
     }
 
     /// Handles the user's response to a notification (e.g., tapping it).
